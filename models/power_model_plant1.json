@@ -1,0 +1,37 @@
+{
+  "plant": 1,
+  "model": "Polynomial + Ridge",
+  "params": {
+    "degree": 3,
+    "alpha": 1
+  },
+  "feature_set": "C",
+  "base_features": [
+    "IRRADIATION",
+    "AMBIENT_TEMPERATURE",
+    "MODULE_TEMPERATURE",
+    "HOUR_SIN",
+    "HOUR_COS"
+  ],
+  "degree": 3,
+  "features": [
+    "IRRADIATION",
+    "AMBIENT_TEMPERATURE",
+    "MODULE_TEMPERATURE",
+    "HOUR_SIN",
+    "HOUR_COS",
+    "IRRADIATION^2",
+    "IRRADIATION^3",
+    "AMBIENT_TEMPERATURE^2",
+    "AMBIENT_TEMPERATURE^3",
+    "MODULE_TEMPERATURE^2",
+    "MODULE_TEMPERATURE^3"
+  ],
+  "how_to_build_inputs": "start from base_features; for IRRADIATION, AMBIENT_TEMPERATURE and MODULE_TEMPERATURE add the powers 2..degree as columns named 'NAME^k'; HOUR_SIN = sin(2*pi*hour/24), HOUR_COS = cos(2*pi*hour/24)",
+  "target": "DC_POWER (kW per inverter)",
+  "trained_on": "15 May - 12 June 2020 (train + validation)",
+  "val_RMSE": 46.8,
+  "test_RMSE": 49.1,
+  "test_MAE": 29.4,
+  "note": "Trained on daytime rows only: predict 0 when IRRADIATION is 0 and clip negatives to 0."
+}
